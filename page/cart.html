@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Cart | Cozyslice cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,400&family=Parisienne&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/style_cart.css">
+</head>
+<body>
+
+  <header class="nav grid">
+    <a href="../index.html" class="logo nav__logo">Cozyslice</a>
+    <nav id="menu" class="nav__links">
+      <a href="allcake.html" data-text="All cake">All cake</a>
+      <a href="../index.html#visit" data-text="About us">About us</a>
+    </nav>
+    <div class="nav__icons">
+      <button aria-label="บัญชีผู้ใช้">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </button>
+      <button aria-label="ตะกร้า">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+      </button>
+      <button id="burger" class="burger" aria-label="เมนู" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="cart grid">
+
+    <!-- รายการในตะกร้า -->
+    <section class="cart__main" aria-labelledby="cart-title">
+      <h2 class="cart__title" id="cart-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        My Cart
+      </h2>
+      <ul class="cart__list">
+        <li class="item">
+          <img class="item__img" src="image/basque-burnt-cheesecake.png" alt="Basque Burnt Cheesecake">
+          <div class="item__info">
+            <h3>Basque Burnt Cheesecake</h3><small>Cozyslice.cafe</small>
+          </div>
+          <div class="item__qty">
+            <button type="button" class="qty__btn" data-act="minus" aria-label="ลดจำนวน"></button>
+            <output>1</output>
+            <button type="button" class="qty__btn" data-act="plus" aria-label="เพิ่มจำนวน"></button>
+            <span class="item__unit">Slice</span>
+          </div>
+          <p class="item__price">89 B</p>
+        </li>
+        <li class="item item--set">
+          <span class="item__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Custom cake set</span>
+          <img class="item__img" src="image/basque-burnt-cheesecake.png" alt="Basque Burnt Cheesecake *1">
+          <div class="item__info">
+            <h3>Basque Burnt Cheesecake *1</h3>
+            <ul class="item__lines"><li>Red Velvet Cake *1</li><li>Mixed Berry Vanilla Crepe Cake *1</li><li>Biscoff Cookie Butter Layer Cake *1</li><li>Caramel Macadamia Layer Cake *1</li><li>Mixed Berry Vanilla Crepe Cake *1</li><li>Fresh Strawberry Shortcake *1</li><li>Ghostly Pumpkin Spice Cake *1</li></ul>
+          </div>
+          <div class="item__qty">
+            <button type="button" class="qty__btn" data-act="minus" aria-label="ลดจำนวน"></button>
+            <output>1</output>
+            <button type="button" class="qty__btn" data-act="plus" aria-label="เพิ่มจำนวน"></button>
+            <span class="item__unit">Box</span>
+          </div>
+          <p class="item__price">789 B</p>
+        </li>
+        <li class="item">
+          <img class="item__img" src="image/tiramisu.png" alt="Tiramisu">
+          <div class="item__info">
+            <h3>Tiramisu</h3><small>Cozyslice.cafe</small>
+          </div>
+          <div class="item__qty">
+            <button type="button" class="qty__btn" data-act="minus" aria-label="ลดจำนวน"></button>
+            <output>1</output>
+            <button type="button" class="qty__btn" data-act="plus" aria-label="เพิ่มจำนวน"></button>
+            <span class="item__unit">Slice</span>
+          </div>
+          <p class="item__price">89 B</p>
+        </li>
+        <li class="item">
+          <img class="item__img" src="image/strawberry-shortcake.png" alt="Strawberry Shortcake">
+          <div class="item__info">
+            <h3>Strawberry Shortcake</h3><small>Cozyslice.cafe</small>
+          </div>
+          <div class="item__qty">
+            <button type="button" class="qty__btn" data-act="minus" aria-label="ลดจำนวน"></button>
+            <output>1</output>
+            <button type="button" class="qty__btn" data-act="plus" aria-label="เพิ่มจำนวน"></button>
+            <span class="item__unit">Slice</span>
+          </div>
+          <p class="item__price">89 B</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- สรุปคำสั่งซื้อ -->
+    <aside class="cart__side" aria-labelledby="sum-title">
+      <h2 class="cart__title" id="sum-title">Order summary</h2>
+      <div class="sum">
+        <p class="sum__count">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l18-3-6-9L3 17z"/><path d="M3 17v3h18v-3"/></svg>
+          4 Item
+        </p>
+        <div class="sum__rows">
+          <p class="sum__row"><span>Subtotal</span>1,056 B</p>
+          <p class="sum__row"><span>Discount</span>-70 B</p>
+          <p class="sum__row"><span>Delivery</span>Free</p>
+        </div>
+        <div class="sum__foot">
+          <hr class="sum__hr">
+          <p class="sum__total"><span>Total</span>986 B</p>
+          <button type="button" class="btn sum__pay" onclick="location.href='payment.html'"><span class="pay__lg">PAY NOW</span><span class="pay__sm">Checkout</span></button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__main grid">
+      <a href="../index.html" class="logo f-logo">Cozyslice</a>
+      <div class="f-explore">
+        <h3>Footer menu</h3>
+        <ul>
+          <li><a href="../index.html#visit">About us</a></li>
+          <li><a href="#">New and Seasonal menu</a></li>
+          <li><a href="#">Search</a></li>
+          <li><a href="#">Terms of service</a></li>
+        </ul>
+      </div>
+      <div class="f-touch">
+        <h3>Get in touch</h3>
+        <ul>
+          <li><a href="tel:+66012345789">+66 12 345 6789</a></li>
+          <li><a href="mailto:hello@cozyslice.cafe">Send us email</a></li>
+        </ul>
+      </div>
+      <div class="f-follow">
+        <h3>Let us be social</h3>
+        <ul class="social">
+          <li><a href="https://instagram.com/cozyslice" aria-label="Instagram"><img src="image/instagram.png" alt=""></a></li>
+          <li><a href="https://Facebook.com/cozyslice" aria-label="Facebook"><img src="image/facebook.png" alt=""></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__bar">© 2026 Cozyslice cafe. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('menu');
+    burger.addEventListener('click', () => {
+      const open = menu.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All cake | Cozyslice cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,400&family=Parisienne&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style allcake.css">
+</head>
+<body>
+
+  
+  <header class="nav grid">
+    <a href="../index.html" class="logo nav__logo">Cozyslice</a>
+    <nav id="menu" class="nav__links">
+      <a href="allcake.html" data-text="All cake">All cake</a>
+      <a href="../index.html#visit" data-text="About us">About us</a>
+    </nav>
+    <div class="nav__icons">
+      <button aria-label="บัญชีผู้ใช้">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </button>
+      <button onclick="location.href='cart.html'" aria-label="ตะกร้า">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+      </button>
+      <button id="burger" class="burger" aria-label="เมนู" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- หมวดหมู่: เดสก์ท็อปเรียงกลาง / iPad ลงไปเลื่อนซ้ายขวาได้ -->
+    <nav class="catbar" aria-label="หมวดหมู่เค้ก">
+      <ul class="catbar__list">
+        <li><a href="#valentine"><span class="circle" aria-hidden="true">💝</span>Cake valentine</a></li>
+        <li><a href="#halloween"><span class="circle" aria-hidden="true">👻</span>Cake Halloween</a></li>
+        <li><a href="#fruit"><span class="circle" aria-hidden="true">🍎</span>Fuit cake</a></li>
+        <li><a href="#lowsugar"><span class="circle" aria-hidden="true">⬇️</span>Low sugar</a></li>
+        <li><a href="#regular"><span class="circle" aria-hidden="true">🍰</span>Regular sweet</a></li>
+        <li><a href="#extra"><span class="circle" aria-hidden="true">🧊</span>Extra sweet</a></li>
+      </ul>
+    </nav>
+
+    <div class="menu grid">
+      <div class="menu__top">
+        <h1>All cake</h1>
+        <a href="#" class="btn-outline">Custom 8-Slice Cake</a>
+      </div>
+      <section class="group" id="regular">
+        <div class="group__head"><h2>Regular sweet</h2><p class="sub">เมนูแนะนำจากร้าน</p></div>
+        <ul class="cards">
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Basque Burnt Cheesecake ลงตะกร้า">+</button>
+            <a href="select_cake.html" >
+            <img src="image/basque-burnt-cheesecake.png" alt="Basque Burnt Cheesecake">
+            <h3>Basque Burnt Cheesecake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+            </a>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Tiramisu ลงตะกร้า">+</button>
+            <img src="image/tiramisu.png" alt="Tiramisu">
+            <h3>Tiramisu</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Strawberry Shortcake ลงตะกร้า">+</button>
+            <img src="image/strawberry-shortcake.png" alt="Strawberry Shortcake">
+            <h3>Strawberry Shortcake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Earl Grey Tea Chiffon Cake ลงตะกร้า">+</button>
+            <img src="image/earl-grey-tea-chiffon-cake.png" alt="Earl Grey Tea Chiffon Cake">
+            <h3>Earl Grey Tea Chiffon Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Matcha Green Tea Layer Cake ลงตะกร้า">+</button>
+            <img src="image/matcha-green-tea-layer-cake.png" alt="Matcha Green Tea Layer Cake">
+            <h3>Matcha Green Tea Layer Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+        </ul>
+      </section>
+      <section class="group" id="lowsugar">
+        <div class="group__head"><h2>Low sugar</h2><p class="sub">เมนูเค้ก หวานน้อย</p></div>
+        <ul class="cards">
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Basque Burnt Cheesecake (Keto) ลงตะกร้า">+</button>
+            <img src="image/basque-burnt-cheesecake-keto.png" alt="Basque Burnt Cheesecake (Keto)">
+            <h3>Basque Burnt Cheesecake (Keto)</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Flourless Almond Chocolate Cake (Keto) ลงตะกร้า">+</button>
+            <img src="image/flourless-almond-chocolate-cake-keto.png" alt="Flourless Almond Chocolate Cake (Keto)">
+            <h3>Flourless Almond Chocolate Cake (Keto)</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Stevia Coconut Pandan Cake ลงตะกร้า">+</button>
+            <img src="image/stevia-coconut-pandan-cake.png" alt="Stevia Coconut Pandan Cake">
+            <h3>Stevia Coconut Pandan Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Zero-Sugar Lemon Blueberry Mousse Cake ลงตะกร้า">+</button>
+            <img src="image/zero-sugar-lemon-blueberry-mousse-cake.png" alt="Zero-Sugar Lemon Blueberry Mousse Cake">
+            <h3>Zero-Sugar Lemon Blueberry Mousse Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+        </ul>
+      </section>
+      <section class="group" id="extra">
+        <div class="group__head"><h2>Extra sweet</h2><p class="sub">เมนูเค้ก หวานมาก</p></div>
+        <ul class="cards">
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Nutella Ganache Cake ลงตะกร้า">+</button>
+            <img src="image/nutella-ganache-cake.png" alt="Nutella Ganache Cake">
+            <h3>Nutella Ganache Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Caramel Macadamia Layer Cake ลงตะกร้า">+</button>
+            <img src="image/caramel-macadamia-layer-cake.png" alt="Caramel Macadamia Layer Cake">
+            <h3>Caramel Macadamia Layer Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Fudgy Chocolate Fudge Cake ลงตะกร้า">+</button>
+            <img src="image/fudgy-chocolate-fudge-cake.png" alt="Fudgy Chocolate Fudge Cake">
+            <h3>Fudgy Chocolate Fudge Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Biscoff Cookie Butter Layer Cake ลงตะกร้า">+</button>
+            <img src="image/biscoff-cookie-butter-layer-cake.png" alt="Biscoff Cookie Butter Layer Cake">
+            <h3>Biscoff Cookie Butter Layer Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+        </ul>
+      </section>
+      <section class="group" id="halloween">
+        <div class="group__head"><h2>Cake Halloween</h2><p class="sub">เมนูเค้ก ฮาโลวีน</p></div>
+        <ul class="cards">
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Spooky Mirror Glaze Chocolate Cake ลงตะกร้า">+</button>
+            <img src="image/spooky-mirror-glaze-chocolate-cake.png" alt="Spooky Mirror Glaze Chocolate Cake">
+            <h3>Spooky Mirror Glaze Chocolate Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Ghostly Pumpkin Spice Cake ลงตะกร้า">+</button>
+            <img src="image/ghostly-pumpkin-spice-cake.png" alt="Ghostly Pumpkin Spice Cake">
+            <h3>Ghostly Pumpkin Spice Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Vampire's Kiss Red Velvet ลงตะกร้า">+</button>
+            <img src="image/vampires-kiss-red-velvet.png" alt="Vampire's Kiss Red Velvet">
+            <h3>Vampire's Kiss Red Velvet</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Dark Black Forest Graveyard ลงตะกร้า">+</button>
+            <img src="image/dark-black-forest-graveyard.png" alt="Dark Black Forest Graveyard">
+            <h3>Dark Black Forest Graveyard</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+        </ul>
+      </section>
+      <section class="group" id="fruit">
+        <div class="group__head"><h2>Fuit cake</h2><p class="sub">เมนูเค้ก ผลไม้</p></div>
+        <ul class="cards">
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Mango Chiffon Layer Cake ลงตะกร้า">+</button>
+            <img src="image/mango-chiffon-layer-cake.png" alt="Mango Chiffon Layer Cake">
+            <h3>Mango Chiffon Layer Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Strawberry Shortcake ลงตะกร้า">+</button>
+            <img src="image/strawberry-shortcake.png" alt="Strawberry Shortcake">
+            <h3>Strawberry Shortcake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Mixed Berry Vanilla Crepe Cake ลงตะกร้า">+</button>
+            <img src="image/mixed-berry-vanilla-crepe-cake.png" alt="Mixed Berry Vanilla Crepe Cake">
+            <h3>Mixed Berry Vanilla Crepe Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Passion Fruit Peach Mousse Cake ลงตะกร้า">+</button>
+            <img src="image/passion-fruit-peach-mousse-cake.png" alt="Passion Fruit Peach Mousse Cake">
+            <h3>Passion Fruit Peach Mousse Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+        </ul>
+      </section>
+      <section class="group" id="valentine">
+        <div class="group__head"><h2>Cake Valentine</h2><p class="sub">เมนูเค้ก หวานมาก</p></div>
+        <ul class="cards">
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Red Velvet Cake ลงตะกร้า">+</button>
+            <img src="image/cake3.png" alt="Red Velvet Cake">
+            <h3>Red Velvet Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Heart-Shaped Raspberry Opera Cake ลงตะกร้า">+</button>
+            <img src="image/heart-shaped-raspberry-opera-cake.png" alt="Heart-Shaped Raspberry Opera Cake">
+            <h3>Heart-Shaped Raspberry Opera Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Pink Rose Lychee Chiffon Cake ลงตะกร้า">+</button>
+            <img src="image/pink-rose-lychee-chiffon-cake.png" alt="Pink Rose Lychee Chiffon Cake">
+            <h3>Pink Rose Lychee Chiffon Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+          <li class="card">
+            <button class="add" aria-label="เพิ่ม Pink Rose Lychee Chiffon Cake ลงตะกร้า">+</button>
+            <img src="image/pink-rose-lychee-chiffon-cake.png" alt="Pink Rose Lychee Chiffon Cake">
+            <h3>Pink Rose Lychee Chiffon Cake</h3><small>Cozyslice.cafe</small>
+            <p class="price">89 THB</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__main grid">
+      <a href="../index.html" class="logo f-logo">Cozyslice</a>
+      <div class="f-explore">
+        <h3>Footer menu</h3>
+        <ul>
+          <li><a href="../index.html">About us</a></li>
+          <li><a href="#">New and Seasonal menu</a></li>
+          <li><a href="#">Search</a></li>
+          <li><a href="#">Terms of service</a></li>
+        </ul>
+      </div>
+      <div class="f-touch">
+        <h3>Get in touch</h3>
+        <ul>
+          <li><a href="tel:+66012345789">+66 12 345 6789</a></li>
+          <li><a href="mailto:hello@cozyslice.cafe">Send us email</a></li>
+        </ul>
+      </div>
+      <div class="f-follow">
+        <h3>Let us be social</h3>
+        <ul class="social">
+          <li><a href="https://instagram.com/cozyslice" aria-label="Instagram"><img src="image/instagram.png" alt=""></a></li>
+          <li><a href="https://Facebook.com/cozyslice" aria-label="Facebook"><img src="image/facebook.png" alt=""></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__bar">© 2026 Cozyslice cafe. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('menu');
+    burger.addEventListener('click', () => {
+      const open = menu.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', open);
+    });
+    // ลากด้วยเมาส์เพื่อเลื่อนแถบหมวดหมู่ (มือถือ/ทัชปัดนิ้วได้อยู่แล้ว)
+    const bar = document.querySelector('.catbar__list');
+    let down = false, moved = false, startX = 0, startLeft = 0;
+    bar.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; startLeft = bar.scrollLeft;
+    });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 5) { moved = true; bar.classList.add('is-dragging'); }
+      if (moved) bar.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', () => { down = false; bar.classList.remove('is-dragging'); });
+    bar.addEventListener('dragstart', e => e.preventDefault());
+
+    // รูปสินค้าที่ยังไม่มีไฟล์ -> ใช้รูป placeholder แทน
+    document.addEventListener('error', e => {
+      const t = e.target;
+      if (t.tagName === 'IMG' && !t.dataset.fb) { t.dataset.fb = 1; t.src = 'image/placeholder.svg'; }
+    }, true);
+  </script>
+</body>
+</html>

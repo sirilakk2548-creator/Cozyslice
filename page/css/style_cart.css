@@ -1,0 +1,129 @@
+/* หน้าตะกร้า — โหลดต่อจาก ../css/style.css (nav, footer, กริด 12/6/4) */
+
+.cart { background: var(--cream); padding-block: 100px 200px; }
+.cart__main { grid-column: 2 / 10; }
+.cart__side { grid-column: 10 / -2; display: flex; flex-direction: column; }
+
+.cart__title {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+  font-size: 2rem !important; font-weight: 400; line-height: 1.3;
+}
+.cart__title svg { width: 36px; height: 36px; flex: none; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- รายการสินค้า ---------- */
+.cart__list { display: grid; gap: 12px; }
+
+.item {
+  --thumb: 84px;
+  position: relative; background: var(--white); border: 1px solid #E7DED9; border-radius: 12px;
+  padding: 10px 48px 10px 10px;
+  display: grid; align-items: center; column-gap: 16px;
+  grid-template-columns: var(--thumb) 1fr auto auto;
+  grid-template-areas: "img info qty price";
+}
+.item__img { grid-area: img; width: var(--thumb); height: var(--thumb); object-fit: contain; padding: 6px; background: #E7DED9; border-radius: 10px; }
+.item__info { grid-area: info; max-width: 10em; }
+.item__info h3 { font-size: .85rem; font-weight: 700; line-height: 1.3; }
+.item__info small { font-size: .7rem; font-weight: 300; color: #777; }
+.item__lines { margin-top: 4px; font-size: .65rem; font-weight: 300; line-height: 1.5; }
+
+.item__qty { grid-area: qty; display: flex; align-items: center; gap: 18px; }
+.item__qty output { min-width: 1ch; text-align: center; font-size: 1.1rem; line-height: 1; }
+.item__unit { font-size: .65rem; font-weight: 300; margin-left: -4px; }
+.item__price { grid-area: price; margin-left: 24px; min-width: 4.5em; text-align: right; font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+
+/* ปุ่ม − / + วาดด้วยเส้น CSS ให้อยู่กลางวงกลมเป๊ะ */
+.qty__btn {
+  position: relative; width: 30px; height: 30px; flex: none; padding: 0; cursor: pointer;
+  border-radius: 50%; border: 1px solid var(--pink); background: var(--white); font-size: 0;
+}
+.qty__btn::before,
+.qty__btn[data-act="plus"]::after {
+  content: ""; position: absolute; top: 50%; left: 50%; background: var(--pink); transform: translate(-50%, -50%);
+}
+.qty__btn::before { width: 12px; height: 2px; }
+.qty__btn[data-act="plus"]::after { width: 2px; height: 12px; }
+
+/* ชุดเค้ก Custom (มีรายการข้างใน) */
+.item--set {
+  margin-top: 10px; padding-top: 22px; align-items: start;
+  grid-template-areas: "img info info info" "img . qty price";
+}
+.item--set .item__info { max-width: none; }
+.item--set .item__qty,
+.item--set .item__price { align-self: end; }
+.item__tag {
+  position: absolute; top: -10px; left: 40px; display: inline-flex; align-items: center; gap: 4px;
+  background: var(--teal); color: var(--white); font-size: .65rem; line-height: 1; padding: 5px 12px; border-radius: 999px;
+}
+.item__tag svg { width: 11px; height: 11px; fill: none; stroke: var(--white); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Order summary ---------- */
+.sum {
+  flex: 1; display: flex; flex-direction: column;
+  background: var(--white); border: 1px solid #E7DED9; border-radius: 12px; padding: 6px 6px 24px;
+}
+.sum__count {
+  display: flex; justify-content: center; align-items: center; gap: 10px;
+  border: 1px solid #E7DED9; border-radius: 8px; padding: 6px 10px; font-size: 1.5rem; line-height: 1.6;
+}
+.sum__count svg { width: 20px; height: 20px; fill: var(--ink); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.sum__rows { display: grid; gap: 10px; padding: 22px 14% 0; margin-bottom: 60px; font-size: .8rem; }
+.sum__row { display: flex; justify-content: space-between; gap: 12px; }
+.sum__foot { margin-top: auto; display: grid; gap: 12px; justify-items: center; }
+.sum__hr { width: 50%; margin: 0; border: 0; border-top: 1px solid #E7DED9; }
+.sum__total { width: 100%; padding-inline: 14%; display: flex; justify-content: space-between; font-size: .75rem; font-weight: 700; }
+.sum__pay { width: 50%; border: 0; cursor: pointer; padding: 10px 16px; font-size: 1rem; text-align: center; }
+.pay__sm { display: none; }
+
+/* ---------- Tablet / iPad ---------- */
+@media (max-width: 900px) {
+  .cart { padding-block: 48px 100px; }
+  .cart__main { grid-column: 2 / 6; }
+  .cart__side { grid-column: 6 / -2; align-self: start; }
+
+  .cart__title { font-size: 1.5rem !important; gap: 8px; }
+  .cart__title svg { width: 22px; height: 22px; }
+
+  .item {
+    padding-right: 10px; row-gap: 6px; align-items: start;
+    grid-template-columns: var(--thumb) 1fr auto;
+    grid-template-areas: "img info info" "img qty price";
+  }
+  .item--set { grid-template-areas: "img info info" "img qty price"; }
+  .item__qty { align-self: end; justify-self: end; gap: 12px; }
+  .item__price { align-self: end; margin-left: 8px; min-width: 3.5em; }
+  .item__tag { left: 24px; }
+
+  .sum__count { font-size: 1.1rem; }
+  .sum__rows { padding-inline: 8%; margin-bottom: 40px; font-size: .75rem; }
+  .sum__total { padding-inline: 8%; }
+  .sum__pay { width: 62%; padding: 8px 12px; font-size: .85rem; }
+  .pay__lg { display: none; }
+  .pay__sm { display: inline; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .cart { padding-block: 40px 48px; }
+  .cart__main, .cart__side { grid-column: 2 / -2; }
+  .cart__side { margin-top: 48px; align-self: stretch; }
+
+  .item { --thumb: 80px; }
+  .item,
+  .item--set { grid-template-columns: var(--thumb) 1fr auto; grid-template-areas: "img info price" "img qty qty"; }
+  .item__info h3 { font-size: .78rem; }
+  .item__price { align-self: start; margin-left: 0; min-width: 0; font-size: 1.1rem; }
+  .item__qty { justify-self: end; }
+  .item__unit { display: none; }
+  .item--set .item__qty,
+  .item--set .item__price { align-self: auto; }
+  .item--set .item__price { align-self: start; }
+  .item--set .item__qty { align-self: end; }
+  .item__tag { left: 16px; }
+
+  .sum__count { font-size: 1.6rem; }
+  .sum__rows { padding-inline: 14%; font-size: .8rem; }
+  .sum__total { padding-inline: 14%; }
+  .sum__pay { width: 56%; padding: 10px 16px; font-size: 1rem; }
+}

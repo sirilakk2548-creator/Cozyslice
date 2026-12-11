@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cozyslice cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,400&family=Parisienne&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="nav grid">
+    <a href="#" class="logo nav__logo">Cozyslice</a>
+    <nav id="menu" class="nav__links">
+      <a href="page/allcake.html" data-text="All cake">All cake</a>
+      <a href="#visit" data-text="About us">About us</a>
+    </nav>
+    <div class="nav__icons">
+      <button aria-label="บัญชีผู้ใช้">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </button>
+      <button aria-label="ตะกร้า" onclick="location.href='page/cart.html'">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+      </button>
+      <button id="burger" class="burger" aria-label="เมนู" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero grid">
+      <img class="hero__img" src="image/hero.jpg" ...>
+      <div class="hero__text">
+        <p>Little bite</p>
+        <h1>Perfect Test</h1>
+        <p class="small">เค้กหอมนุ่มทำสดใหม่ทุกวัน<br>อร่อยลงตัวในทุกคำ</p>
+        <a href="page/allcake.html" class="btn">Shop now</a>
+      </div>
+    </section>
+
+    <section class="best grid" id="bestseller">
+      <div class="head">
+        <h2>Best seller</h2>
+        <p class="sub">เมนูขายดีที่ลูกค้าเลือกซ้ำ</p>
+      </div>
+      <ul class="best__list">
+        <a href="page/select_cake.html"> 
+        <li><img src="image/cake1.png" alt="Belgian Dark Chocolate"><span>Belgian Dark Chocolate</span></li>
+        </a>
+        <li><img src="image/cake2.png" alt="Tiramisu"><span>Tiramisu</span></li>
+        <li><img src="image/cake3.png" alt="Red Velvet Cake"><span>Red Velvet Cake</span></li>
+        <li><img src="image/cake4.png" alt="Strawberry Cake"><span>Strawberry Cake</span></li>
+      
+      </ul>
+    </section>
+
+    <section class="halloween grid">
+      <div class="halloween__text"> 
+        <h2>Halloween</h2>
+        <p>คอลเลกชันเค้กพิเศษรับเทศกาลฮาโลวีน<br>ลายน่ารักสุดสร้างสรรค์ พร้อมให้ลิ้มลองแล้ววันนี้</p>
+        <a href="page/allcake.html#halloween" class="btn">Shop now</a>
+      </div>
+      <img class="halloween__img" src="image/halloween.jpg" alt="คัพเค้กธีมฮาโลวีน">
+    </section>
+
+    <section class="cats grid">
+      <div class="head">
+        <h2>Popular categories</h2>
+        <p class="sub">หมวดหมู่ยอดนิยม</p>
+      </div>
+      <ul class="cats__list">
+        <li><a href="#"><span class="circle">🎂</span>Chocolate cake</a></li>
+        <li><a href="#"><span class="circle">🍰</span>Fresh cream</a></li>
+        <li><a href="#"><span class="circle">🍎</span>Fruit tart</a></li>
+      </ul>
+    </section>
+
+    <section class="visit grid" id="visit">
+      <img class="visit__img" src="image/shop.jpg" alt="หน้าร้าน Cozyslice cafe">
+      <div class="visit__text">
+        <h2>Welcome to<br>cozyslice cafe</h2>
+        <p>นั่งพักจิบกาแฟ<br>กับเค้กอบสดทุกวัน</p>
+        <a href="#" class="btn">Get Direction</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__main grid">
+      <a href="#" class="logo f-logo">Cozyslice</a>
+      <div class="f-explore">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#">Menu</a></li>
+          <li><a href="#">Best seller</a></li>
+          <li><a href="#">Promotion</a></li>
+          <li><a href="#">About us</a></li>
+        </ul>
+      </div>
+      <div class="f-touch">
+        <h3>Get in touch</h3>
+        <ul>
+          <li><a href="tel:+66000000000">+66 0 0000 0000</a></li>
+          <li>hello@cozyslice.cafe</li>
+        </ul>
+      </div>
+      <div class="f-follow">
+        <h3>Follow us</h3>
+        <ul class="social">
+          <li><a href="https://instagram.com/cozyslice" aria-label="Instagram"><img src="image/instagram.png" alt=""></a></li>
+          <li><a href="https://Facebook.com/cozyslice" aria-label="Facebook"><img src="image/facebook.png" alt=""></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__bar">© 2026 Cozyslice cafe. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('menu');
+    burger.addEventListener('click', () => {
+      const open = menu.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>
+

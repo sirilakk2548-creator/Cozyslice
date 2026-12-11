@@ -1,0 +1,111 @@
+/* หน้า Payment — โหลดต่อจาก ../css/style.css (nav, footer, กริด 12/6/4)
+   ไฟล์นี้ไม่พึ่ง CSS หน้าอื่น: สไตล์สรุปยอด (.sum) อยู่ในไฟล์นี้ด้วย */
+
+.pay { background: var(--cream); padding-block: 100px 220px; }
+.pay__main { grid-column: 2 / 10; display: flex; flex-direction: column; gap: 12px; }
+.pay__side { grid-column: 10 / -2; align-self: start; }
+
+/* หัวข้อ */
+.pay__title,
+.addr__title {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 2rem !important; font-weight: 400; line-height: 1.3;
+}
+.pay__main .pay__title { margin-bottom: 8px; }  /* + gap 12 = 20 */
+.pay__side .pay__title { margin-bottom: 20px; }
+.pay__title svg,
+.addr__title svg { width: 32px; height: 32px; flex: none; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* การ์ดสีขาว */
+.box { background: var(--white); border: 1px solid #E7DED9; border-radius: 12px; }
+
+/* ---------- วิธีชำระเงิน ---------- */
+.pay-opt { padding: 46px 24px 46px 54px; }
+.pay-opt__head { display: flex; align-items: center; gap: 40px; cursor: pointer; font-size: .75rem; }
+.pay-opt__head input {
+  appearance: none; -webkit-appearance: none; margin: 0; flex: none; cursor: pointer;
+  width: 14px; height: 14px; border: 1px solid var(--pink); border-radius: 50%; background: var(--white);
+}
+.pay-opt__head input:checked { background: var(--pink); }
+.pay-opt .form { margin: 24px 0 -10px 54px; }
+.pay-opt:not(:has(input:checked)) .form { display: none; } /* เลือก PromptPay -> ซ่อนฟอร์มบัตร */
+
+/* ---------- ที่อยู่จัดส่ง ---------- */
+.addr { margin-top: 24px; padding: 34px 24px 76px 44px; }
+.addr__title { gap: 30px; }
+.addr .form { margin: 22px 0 0 62px; }
+
+/* ---------- ฟอร์ม ---------- */
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 13px; max-width: 405px; }
+.field { display: grid; gap: 4px; font-size: .7rem; line-height: 1.4; }
+.field--full { grid-column: 1 / -1; }
+.field input {
+  width: 100%; height: 38px; padding: 0 10px; font: inherit; font-size: .85rem; color: var(--ink);
+  background: var(--white); border: 1px solid #FFD3A8; border-radius: 8px;   /* Normal: เส้นพีช */
+  outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.field input:hover { border-color: #35CDB9; box-shadow: 0 0 0 2px #35CDB9; }    /* Hover: เขียวมิ้นต์ */
+.field input:focus { border-color: #FFD27A; box-shadow: 0 0 0 3px #FFD27A; }    /* Focus: เหลือง (ทับ hover) */
+.field--short input { width: 52%; }
+
+/* ---------- Order summary ---------- */
+.sum {
+  min-height: 570px; display: flex; flex-direction: column;
+  background: var(--white); border: 1px solid #E7DED9; border-radius: 12px; padding: 6px 6px 36px;
+}
+.sum__count {
+  display: flex; justify-content: center; align-items: center; gap: 10px;
+  border: 1px solid #E7DED9; border-radius: 8px; padding: 6px 10px; font-size: 1.5rem; line-height: 1.6;
+}
+.sum__count svg { width: 20px; height: 20px; fill: var(--ink); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.sum__rows { display: grid; gap: 19px; padding: 40px 14% 0; margin-bottom: 60px; font-size: .8rem; line-height: 1.25; }
+.sum__row { display: flex; justify-content: space-between; gap: 12px; }
+.sum__foot { margin-top: auto; display: grid; gap: 14px; justify-items: center; }
+.sum__hr { width: 50%; margin: 0; border: 0; border-top: 1px solid #E7DED9; }
+.sum__total { width: 100%; padding-inline: 14%; display: flex; justify-content: space-between; font-size: .75rem; font-weight: 700; }
+.sum__pay { width: 50%; margin-top: 8px; border: 0; cursor: pointer; padding: 10px 16px; font-size: 1rem; text-align: center; }
+.lbl-md, .lbl-sm { display: none; }
+
+/* ---------- Tablet / iPad : 6 คอลัมน์ ---------- */
+@media (max-width: 900px) {
+  .pay { padding-block: 48px 100px; }
+  .pay__main { grid-column: 2 / 6; }
+  .pay__side { grid-column: 6 / -2; }
+
+  .pay__title,
+  .addr__title { font-size: 1.5rem !important; gap: 10px; }
+  .pay__title svg,
+  .addr__title svg { width: 22px; height: 22px; }
+  .addr__title svg { fill: var(--ink); stroke-width: 1; }
+
+  .pay-opt { padding: 40px 20px 40px 26px; }
+  .pay-opt__head { gap: 24px; }
+  .pay-opt .form { margin: 22px 0 -16px; }
+  .form { gap: 12px 13px; }
+  .addr { margin-top: 14px; padding: 30px 20px 40px 26px; }
+  .addr .form { margin: 22px 0 0; }
+
+  .sum { min-height: 0; padding-bottom: 24px; }
+  .sum__count { font-size: 1.1rem; }
+  .sum__rows { padding: 22px 8% 0; gap: 10px; margin-bottom: 40px; font-size: .7rem; }
+  .sum__total { padding-inline: 8%; }
+  .sum__pay { width: 62%; padding: 8px 12px; font-size: .85rem; }
+  .lbl-lg, .lbl-sm { display: none; }
+  .lbl-md { display: inline; }
+}
+
+/* ---------- Mobile : 4 คอลัมน์ ---------- */
+@media (max-width: 640px) {
+  .pay { padding-block: 40px 64px; }
+  .pay__main, .pay__side { grid-column: 2 / -2; }
+  .pay__side { margin-top: 40px; }
+
+  .sum { min-height: 460px; padding-bottom: 50px; }
+  .sum__count { font-size: 1.6rem; }
+  .sum__rows { padding: 40px 14% 0; gap: 17px; margin-bottom: 80px; font-size: .8rem; }
+  .sum__total { padding-inline: 14%; }
+  .sum__foot { gap: 24px; }
+  .sum__pay { width: 56%; margin-top: 0; padding: 10px 16px; font-size: 1rem; }
+  .lbl-md { display: none; }
+  .lbl-sm { display: inline; }
+}

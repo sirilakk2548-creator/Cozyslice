@@ -1,0 +1,204 @@
+
+:root {
+  --pink: #ff7088;
+  --cream: #fbf7ec;
+  --teal: #35cdb9;
+  --yellow: #f2b23e;
+  --ink: #2b2b2b;
+  --white: #fff;
+ 
+  /* ฟอนต์: อังกฤษใช้ Comic Neue, ภาษาไทยจะ fallback ไป Prompt อัตโนมัติ */
+  --font: "Comic Neue", "Prompt", system-ui, sans-serif;
+  --logo-font: "Parisienne", cursive;
+ 
+  /* Grid: desktop 12 คอลัมน์ / iPad 6 / มือถือ 4  |  gutter 10 */
+  --cols: 12;
+  --gutter: 10px;
+  --margin: 100px;
+}
+ 
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font); font-size: 1rem; color: var(--ink); line-height: 1.6; background: var(--white); }
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+button { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+ 
+/* ---------- Grid ----------
+   แทร็กแรก/สุดท้าย = margin (หัก gutter ออกเพราะ gap คั่นอยู่แล้ว)
+   เนื้อหาอยู่ระหว่างเส้นที่ 2 ถึง -2  => ใช้ grid-column: 2 / -2 ได้ทุกขนาดจอ
+   รูปที่ชนขอบจอใช้เส้น 1 หรือ -1
+   จำนวนคอลัมน์เปลี่ยนที่ --cols ใน media query (12 / 6 / 4) */
+.grid {
+  display: grid;
+  grid-template-columns:
+    calc(var(--margin) - var(--gutter))
+    repeat(var(--cols), minmax(0, 1fr))
+    calc(var(--margin) - var(--gutter));
+  column-gap: var(--gutter);
+}
+ 
+.logo { font-family: var(--logo-font); color: var(--pink); font-size: 2rem; line-height: 1; }
+ 
+.btn {
+  display: inline-block; background: var(--yellow); color: var(--ink);
+  padding: 6px 28px; border-radius: 999px; font-family: inherit; font-weight: 700; font-size: .95rem;
+  transition: transform .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+ 
+h1 {
+  font-size: clamp(1.75rem, 1.52vw + 1.38rem, 2.75rem) !important;
+  font-weight: 700;
+}
+ 
+h2 {
+  font-size: clamp(1rem, 2vw + 1.5rem, 2rem) !important;
+  font-weight: 700;
+}
+.sub { font-size: .9rem; font-weight: 300; margin-top: 4px; }
+.head { grid-column: 2 / -2; text-align: center; }
+ 
+/* ---------- Nav (บล็อกนี้เหมือนกันทุกไฟล์ CSS / ทุกหน้า) ----------
+   .nav ตั้ง --cols ของตัวเอง (12 / 6 / 4) จึงไม่ขึ้นกับกริดของหน้านั้น ระยะโลโก้-เมนูเลยเท่ากันทุกหน้า */
+.nav { --cols: 12; position: sticky; top: 0; z-index: 10; background: var(--white); align-items: center; padding-block: 10px; }
+.nav__logo { grid-column: 2 / 4; }
+.nav__links { grid-column: 4 / 10; display: flex; gap: 24px; font-size: .95rem; } /* เดสก์ท็อป: All cake เริ่มตรงคอลัมน์ที่ 3 พอดี */
+.nav__icons { grid-column: 10 / -2; justify-self: end; display: flex; gap: 14px; }
+.nav__icons button { background: none; border: 0; padding: 0; cursor: pointer; width: 24px; height: 24px; }
+.nav__icons svg { width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+.burger { display: none; }
+
+/* สถานะลิงก์เมนู: Normal = ดำ ตัวปกติ / Hover = เขียวมิ้นต์ ตัวหนา ขีดเส้นใต้หนา / Pressed + หน้าปัจจุบัน = เหลือง ตัวหนา ขีดเส้นใต้หนา
+   ::after ซ่อนข้อความตัวหนาไว้จองความกว้าง -> ตอน hover ตัวหนาแล้วเมนูข้างๆ ไม่ขยับ (ใช้ data-text ใน HTML) */
+.nav__links a {
+  display: inline-block; white-space: nowrap; font-weight: 400;
+  text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: .13em;
+  text-underline-offset: .25em; text-decoration-skip-ink: none;
+  transition: color .15s, text-decoration-color .15s;
+}
+.nav__links a::after { content: attr(data-text); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
+.nav__links a:hover { color: var(--teal); font-weight: 700; text-decoration-color: var(--teal); }
+.nav__links a:active,
+.nav__links a[aria-current="page"] { color: var(--yellow); font-weight: 700; text-decoration-color: var(--yellow); }
+ 
+/* ---------- Hero ---------- */
+.hero { background: var(--pink); padding-block: clamp(32px, 6vw, 72px); align-items: center; }
+.hero__img { grid-column: 2 / 9; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; background: #ffb1be; }
+.hero__text { grid-column: 10 / -2; color: var(--white); display: grid; gap: 8px; justify-items: start; }
+.hero__text h1 { font-style: italic; font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 1.1; }
+.hero__text .small { font-size: .9rem; font-weight: 300; margin-bottom: 12px; }
+ 
+/* ---------- Best seller ---------- */
+.best { background: var(--cream); padding-block: clamp(40px, 6vw, 72px); row-gap: 32px; }
+.best__list {
+  grid-column: 2 / -2; text-align: center;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); /* 1 การ์ด = 3 คอลัมน์ */
+}
+.best__list img { width: 70%; aspect-ratio: 1; object-fit: contain; background: rgba(255, 255, 255, 0.04); border-radius: 12px; margin: 0 auto 10px; transition: transform .3s ease; }
+.best__list span { font-size: .9rem; }
+.best__list li:hover img { transform: scale(1.08) translateY(-4px); }
+ 
+/* ---------- Halloween ---------- */
+.halloween { align-items: stretch; }
+.halloween__text {
+  grid-column: 2 / 8; display: grid; align-content: center; justify-items: start; gap: 12px;
+  padding-block: clamp(24px, 6vw, 80px);
+}
+.halloween__text p { font-size: .95rem; font-weight: 300; margin-bottom: 8px; }
+.halloween__img { grid-column: 8 / -1; width: 100%; height: 100%; min-height: 280px; object-fit: cover; background: #f6c453; }
+ 
+/* ---------- Categories ---------- */
+.cats { background: var(--teal); padding-block: clamp(40px, 6vw, 72px); row-gap: 32px; }
+.cats__list { grid-column: 2 / -2; display: flex; justify-content: center; gap: clamp(20px, 5vw, 56px); flex-wrap: wrap; text-align: center; }
+.cats__list a { display: grid; justify-items: center; gap: 10px; font-size: .9rem; }
+.circle {
+  width: clamp(96px, 14vw, 140px); aspect-ratio: 1; border-radius: 50%; background: var(--white);
+  display: grid; place-items: center; font-size: 2rem; transition: transform .2s;
+}
+.cats__list a:hover .circle { transform: scale(1.06); }
+ 
+/* ---------- Visit ---------- */
+.visit { align-items: stretch; background: var(--pink); }
+.visit__img { grid-column: 1 / 9; width: 100%; height: 100%; min-height: 260px; object-fit: cover; background: #d9b88f; }
+.visit__text {
+  grid-column: 9 / -1; color: var(--white); display: grid; align-content: center; justify-items: end; text-align: right; gap: 12px;
+  padding: 32px 0 32px 40px; margin-right: var(--margin);
+}
+.visit__text h2 { line-height: 1.3; }
+.visit__text p { font-size: .95rem; font-weight: 300; margin-bottom: 8px; }
+ 
+/* ---------- Footer ---------- */
+.footer__main { padding-block: 40px; font-size: .9rem; }
+.f-logo { grid-column: 2 / 5; }
+.f-explore { grid-column: 5 / 8; }
+.f-touch { grid-column: 8 / 11; }
+.f-follow { grid-column: 11 / -2; }
+.footer h3 { font-size: .9rem; font-weight: 700; margin-bottom: 8px; }
+.footer li { margin-bottom: 4px; font-weight: 300; }
+.footer a:hover { color: var(--pink); }
+.social { display: flex; gap: 10px; }
+.social a { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--pink); color: var(--white); font-size: .7rem; font-weight: 700; }
+.footer__bar { background: var(--teal); text-align: center; font-size: .75rem; padding: 8px; }
+.social img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+ 
+/* ---------- Tablet / iPad : 6 คอลัมน์ ---------- */
+@media (max-width: 900px) {
+  :root { --cols: 6; --margin: 40px; }
+ 
+  .nav { --cols: 6; }
+  .nav__logo { grid-column: 2 / 4; }
+  .nav__links { grid-column: 4 / 6; margin-left: 10px; }
+  .nav__icons { grid-column: 6 / -2; }
+ 
+  .hero__img { grid-column: 2 / 5; }
+  .hero__text { grid-column: 5 / -2; }
+ 
+  .best__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* 1 การ์ด = 3 คอลัมน์ */
+ 
+  .halloween__text { grid-column: 2 / 5; }
+  .halloween__img { grid-column: 5 / -1; }
+ 
+  .visit__img { grid-column: 1 / 5; }
+  .visit__text { grid-column: 5 / -1; padding-left: 24px; margin-right: var(--margin); }
+ 
+  .f-logo { grid-column: 2 / -2; margin-bottom: 8px; }
+  .f-explore { grid-column: 2 / 4; }
+  .f-touch { grid-column: 4 / 6; }
+  .f-follow { grid-column: 6 / -2; }
+}
+ 
+/* ---------- Mobile : 4 คอลัมน์ ---------- */
+@media (max-width: 640px) {
+  :root { --cols: 4; --margin: 16px; }
+ 
+  .nav { --cols: 4; }
+  .nav__logo { grid-column: 2 / 4; grid-row: 1; }
+  .nav__icons { grid-column: 4 / -2; grid-row: 1; }
+  .burger { display: block; }
+  .nav__links { grid-column: 2 / -2; grid-row: 2; display: none; flex-direction: column; gap: 0; margin-left: 0; }
+  .nav__links.is-open { display: flex; }
+  .nav__links a { padding: 10px 0; border-top: 1px solid rgba(0,0,0,.08); }
+ 
+  .hero { row-gap: 20px; }
+  .hero__img { grid-column: 2 / -2; }
+  .hero__text { grid-column: 2 / -2; justify-items: center; text-align: center; }
+ 
+  .halloween__text { grid-column: 2 / -2; text-align: center; justify-items: center; }
+  .halloween__img { grid-column: 1 / -1; min-height: 220px; }
+ 
+  .visit__img { grid-column: 1 / -1; min-height: 200px; }
+  .visit__text { grid-column: 2 / -2; margin-right: 0; padding: 28px 0; text-align: center; justify-items: center; }
+ 
+  .f-explore { grid-column: 2 / 4; }
+  .f-touch { grid-column: 4 / -2; }
+  .f-follow { grid-column: 2 / -2; margin-top: 16px; }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

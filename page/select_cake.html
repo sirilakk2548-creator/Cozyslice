@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Basque Burnt Cheesecake | Cozyslice cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,400&family=Parisienne&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/style_allcake.css">
+  <link rel="stylesheet" href="css/style_select_cake.css">
+</head>
+<body>
+
+  <header class="nav grid">
+    <a href="../index.html" class="logo nav__logo">Cozyslice</a>
+    <nav id="menu" class="nav__links">
+      <a href="allcake.html" data-text="All cake">All cake</a>
+      <a href="../index.html#visit" data-text="About us">About us</a>
+    </nav>
+    <div class="nav__icons">
+      <button aria-label="บัญชีผู้ใช้">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </button>
+      <button aria-label="ตะกร้า">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+      </button>
+      <button id="burger" class="burger" aria-label="เมนู" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="pdp">
+
+    <!-- รายละเอียดสินค้า -->
+    <section class="pdp__top grid">
+      <a href="allcake.html" class="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        <span class="back__en">Back</span>
+        <span class="back__th">ย้อนกลับ</span>
+      </a>
+
+      <div class="pdp__media">
+        <span class="tag">Regular sweet</span>
+        <img src="Image/basque-burnt-cheesecake.png" alt="Basque Burnt Cheesecake">
+      </div>
+
+      <div class="pdp__info">
+        <div class="pdp__head">
+          <div>
+            <h1 class="pdp__title">Basque Burnt Cheesecake</h1>
+            <small>Cozyslice.cafe</small>
+          </div>
+          <button class="icon-btn" aria-label="แชร์">
+            <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg>
+          </button>
+        </div>
+
+        <fieldset class="opts">
+          <legend class="sr-only">วิธีรับสินค้า</legend>
+          <label class="opt"><input type="radio" name="method" value="delivery"><span>Delivery</span></label>
+          <label class="opt"><input type="radio" name="method" value="pickup" checked><span>Pick-up at cafe</span></label>
+          <div class="opt-row">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+            <button type="button" class="pill">31/10/2026</button>
+          </div>
+          <div class="opt-row">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
+            <button type="button" class="pill">15.00 AM</button>
+          </div>
+        </fieldset>
+
+        <div class="qty">
+          <button type="button" class="qty__btn" id="minus" aria-label="ลดจำนวน">−</button>
+          <output id="qty" aria-live="polite">8</output>
+          <button type="button" class="qty__btn" id="plus" aria-label="เพิ่มจำนวน">+</button>
+          <span>ชิ้น</span>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-outline">Add to cart</button>
+          <button type="button" class="btn">Buy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- กินคู่กันอร่อยดี -->
+    <section class="related grid">
+      <div class="related__head">
+        <div>
+          <h2>กินคู่กันอร่อยดี</h2>
+          <p class="sub">เมนูที่ขายดีของทางร้าน</p>
+        </div>
+        <button class="icon-btn" aria-label="ตัวกรอง">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4L4 5z"/></svg>
+        </button>
+      </div>
+
+      <ul class="cards">
+        <li class="card">
+          <button class="add" aria-label="เพิ่ม Basque Burnt Cheesecake (Keto) ลงตะกร้า">+</button>
+          <img src="Image/basque-burnt-cheesecake-keto.png" alt="Basque Burnt Cheesecake (Keto)">
+          <h3>Basque Burnt Cheesecake (Keto)</h3><small>Cozyslice.cafe</small>
+          <p class="price">89 THB</p>
+        </li>
+        <li class="card">
+          <button class="add" aria-label="เพิ่ม Tiramisu ลงตะกร้า">+</button>
+          <img src="Image/tiramisu.png" alt="Tiramisu">
+          <h3>Tiramisu</h3><small>Cozyslice.cafe</small>
+          <p class="price">89 THB</p>
+        </li>
+        <li class="card">
+          <button class="add" aria-label="เพิ่ม Strawberry Shortcake ลงตะกร้า">+</button>
+          <img src="Image/strawberry-shortcake.png" alt="Strawberry Shortcake">
+          <h3>Strawberry Shortcake</h3><small>Cozyslice.cafe</small>
+          <p class="price">89 THB</p>
+        </li>
+        <li class="card">
+          <button class="add" aria-label="เพิ่ม Earl Grey Tea Chiffon Cake ลงตะกร้า">+</button>
+          <img src="Image/earl-grey-tea-chiffon-cake.png" alt="Earl Grey Tea Chiffon Cake">
+          <h3>Earl Grey Tea Chiffon Cake</h3><small>Cozyslice.cafe</small>
+          <p class="price">89 THB</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__main grid">
+      <a href="../index.html" class="logo f-logo">Cozyslice</a>
+      <div class="f-explore">
+        <h3>Footer menu</h3>
+        <ul>
+          <li><a href="../index.html#visit">About us</a></li>
+          <li><a href="#">New and Seasonal menu</a></li>
+          <li><a href="#">Search</a></li>
+          <li><a href="#">Terms of service</a></li>
+        </ul>
+      </div>
+      <div class="f-touch">
+        <h3>Get in touch</h3>
+        <ul>
+          <li><a href="tel:+66012345789">+66 12 345 6789</a></li>
+          <li><a href="mailto:hello@cozyslice.cafe">Send us email</a></li>
+        </ul>
+      </div>
+      <div class="f-follow">
+        <h3>Let us be social</h3>
+        <ul class="social">
+          <li><a href="https://instagram.com/cozyslice" aria-label="Instagram"><img src="Image/instagram.png" alt=""></a></li>
+          <li><a href="https://Facebook.com/cozyslice" aria-label="Facebook"><img src="Image/facebook.png" alt=""></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__bar">© 2026 Cozyslice cafe. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('menu');
+    burger.addEventListener('click', () => {
+      const open = menu.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', open);
+    });
+
+    // จำนวนชิ้น
+    const qty = document.getElementById('qty');
+    document.getElementById('minus').addEventListener('click', () => {
+      qty.textContent = Math.max(1, Number(qty.textContent) - 1);
+    });
+    document.getElementById('plus').addEventListener('click', () => {
+      qty.textContent = Number(qty.textContent) + 1;
+    });
+
+    // รูปที่ยังไม่มีไฟล์ -> ใช้ placeholder
+    document.addEventListener('error', e => {
+      const t = e.target;
+      if (t.tagName === 'IMG' && !t.dataset.fb) { t.dataset.fb = 1; t.src = 'image/placeholder.svg'; }
+    }, true);
+  </script>
+</body>
+</html>

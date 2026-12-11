@@ -1,0 +1,160 @@
+/* หน้ารายละเอียดสินค้า — โหลดต่อจาก ../css/style.css เท่านั้น
+   (nav, footer, กริด 12/6/4 มาจาก style.css / การ์ดอยู่ในไฟล์นี้) */
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.pdp { background: var(--cream); padding-block: 100px 240px; }
+.icon-btn { background: none; border: 0; padding: 0; cursor: pointer; width: 24px; height: 24px; flex: none; }
+.icon-btn svg { width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Back ---------- */
+.back { grid-column: 2 / -2; display: inline-flex; align-items: center; gap: 6px; justify-self: start; margin-bottom: 40px; }
+.back svg { display: none; width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.back__en { font-size: 2rem; line-height: 1.3; text-decoration: underline; text-underline-offset: 4px; }
+.back__th { display: none; font-size: .85rem; }
+
+/* ---------- รูปสินค้า ---------- */
+.pdp__media {
+  grid-column: 2 / 8; align-self: start; position: relative; background: var(--white); border-radius: 20px;
+  aspect-ratio: 1.6; display: grid; place-items: center;
+}
+.pdp__media img { width: 45%; height: auto; }
+.tag {
+  position: absolute; top: 18px; right: 18px; background: var(--teal); color: var(--white);
+  font-size: .7rem; line-height: 1; padding: 8px 16px; border-radius: 999px;
+}
+
+/* ---------- ข้อมูล / ตัวเลือก ---------- */
+.pdp__info { grid-column: 9 / -2; display: flex; flex-direction: column; gap: 16px; }
+.pdp__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.pdp__title { font-size: 1.9rem !important; line-height: 1.2; }
+.pdp__head small { font-size: .7rem; font-weight: 300; color: #777; }
+
+/* กล่องตัวเลือกรับสินค้า: ขนาดตามดีไซน์ ~268 x 148px (เท่ากันทั้งเดสก์ท็อป / iPad / มือถือ) */
+.opts { border: 0; margin: 0; background: var(--white); border-radius: 12px; padding: 16px 18px; width: 268px; max-width: 100%; display: grid; align-content: start; gap: 8px; font-size: .875rem; }
+.opt { display: flex; align-items: center; gap: 10px; min-height: 22px; cursor: pointer; }
+.opt input {
+  appearance: none; -webkit-appearance: none; margin: 0; flex: none;
+  width: 14px; height: 14px; border: 1px solid var(--pink); border-radius: 50%; background: var(--white);
+}
+.opt input:checked { background: var(--pink); }
+.opt-row { display: flex; align-items: center; gap: 10px; }
+.opt-row svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.pill {
+  border: 0; background: var(--pink); color: var(--white); font-family: inherit; font-size: .75rem; line-height: 1.4;
+  min-width: 121px; padding: 3px 0; text-align: center; border-radius: 999px; cursor: pointer;
+}
+
+.qty { display: flex; align-items: center; gap: 36px; padding-left: 14px; }
+.qty output { min-width: 1ch; text-align: center; font-size: 1.4rem; line-height: 1; }
+.qty__btn {
+  position: relative; width: 35px; height: 35px; border-radius: 50%; border: 1px solid var(--pink); background: var(--white);
+  color: var(--pink); cursor: pointer; padding: 0;
+  font-size: 0; /* ซ่อนตัวอักษร − + แล้ววาดด้วยเส้นแทน ให้ขนาดเท่าปุ่ม add */
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.qty__btn::before,
+.qty__btn::after {
+  content: ""; position: absolute; top: 50%; left: 50%;
+  background: currentColor; transform: translate(-50%, -50%);
+}
+.qty__btn::before { width: 40%; height: 2px; }   /* เส้นนอน (ใช้ทั้ง − และ +) */
+.qty__btn::after  { width: 2px; height: 40%; }   /* เส้นตั้ง (เฉพาะ +) */
+#minus::after { display: none; }
+/* สถานะปุ่ม − / + : Normal = วงกลมเส้นชมพู พื้นขาว / Hover = เขียวมิ้นต์ทึบ เครื่องหมายขาว / Active = เหมือน Hover */
+.qty__btn:hover,
+.qty__btn:active { background: var(--teal); border-color: var(--teal); color: var(--white); }
+.qty__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.qty span { font-size: .8rem; font-weight: 300; margin-left: -12px; }
+
+.btn-outline {
+  background: var(--white); border: 1px solid var(--pink); border-radius: 999px;
+  padding: 6px 22px; font-size: .85rem; transition: background .15s;
+}
+.btn-outline:hover { background: var(--pink); color: var(--white); }
+
+.actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--gutter); }
+.actions .btn,
+.actions .btn-outline { border-width: 1px; text-align: center; padding-block: 12px; font-size: 1.1rem; line-height: 1.6; cursor: pointer; font-family: inherit; }
+.actions .btn { border: 0; }
+
+/* ---------- กินคู่กันอร่อยดี ---------- */
+.related { margin-top: 110px; row-gap: 40px; }
+.related__head { grid-column: 2 / -2; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.related__head h2 { font-weight: 400; line-height: 1.3; }
+.related__head .sub { margin-top: 0; font-size: .75rem; }
+.related .cards { grid-column: 2 / -2; margin: 0; }
+
+/* ---------- การ์ดสินค้า (ชุดเดียวกับหน้า allcake — อยู่ในไฟล์นี้เลย ไม่ต้องพึ่งไฟล์อื่น) ---------- */
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+.card { position: relative; background: var(--white); border-radius: 20px; padding: 25px 20px 15px; display: flex; flex-direction: column; border: 1px solid #E7DED9; }
+.card img { width: 100%; aspect-ratio: 1.45; object-fit: contain; margin-block: 25px; transition: transform .3s ease; }
+.card:hover img { transform: scale(1.07); }
+.card h3 { font-size: .85rem; font-weight: 700; line-height: 1.3; }
+.card small { font-size: .7rem; font-weight: 300; color: #777; }
+.card .price { margin-top: auto; padding-top: 14px; font-weight: 700; font-size: 25px; }
+.add {
+  position: absolute; top: 20px; right: 15px; width: 35px; height: 35px; border: 0; border-radius: 50%;
+  background: var(--pink); cursor: pointer; padding: 0;
+  font-size: 0; /* ซ่อนตัวอักษร + (ยังอ่านออกเสียงด้วย aria-label ได้) */
+}
+.add::before,
+.add::after {
+  content: ""; position: absolute; top: 50%; left: 50%;
+  background: var(--white); transform: translate(-50%, -50%);
+}
+.add::before { width: 40%; height: 2px; }  /* เส้นนอน */
+.add::after  { width: 2px; height: 40%; }  /* เส้นตั้ง */
+/* สถานะปุ่ม + : Normal = ชมพู / Hover = เขียวมิ้นต์ / Active (กดค้าง) = เขียวมิ้นต์ */
+.add { transition: background-color .15s; }
+.add:hover,
+.add:active { background: var(--teal); }
+.add:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Tablet / iPad ---------- */
+@media (max-width: 900px) {
+  .pdp { padding-block: 56px 160px; }
+  .back { margin-bottom: 20px; }
+  .back__en { font-size: 1.5rem; }   /* iPad: Back ขนาดกลาง */
+
+  .pdp__media { grid-column: 2 / 5; aspect-ratio: 1.03; }
+  .pdp__info { grid-column: 5 / -2; }
+  .actions .btn,
+  .actions .btn-outline { font-size: .9rem; padding-block: 10px; }
+
+  .related { margin-top: 60px; }
+  .add { top: 15px; right: 15px; width: 30px; height: 30px; }
+  .qty__btn { width: 30px; height: 30px; }   /* ขนาดเท่าปุ่ม add ทุกจอ */
+}
+
+/* iPad: แถวการ์ดเลื่อนซ้ายขวาได้ — 3 ใบเต็มกริด ใบที่ 4 โผล่ออกมาที่ขอบ */
+@media (min-width: 641px) and (max-width: 900px) {
+  .related .cards { grid-column: 2 / -1; display: flex; overflow-x: auto; scrollbar-width: none; }
+  .related .cards::-webkit-scrollbar { display: none; }
+  .related .card { flex: 0 0 calc((100% - var(--margin) - 2 * var(--gutter)) / 3); }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .pdp { padding-block: 40px 100px; }
+  .back { margin-bottom: 18px; }
+  .back__en { font-size: 1.2rem; text-underline-offset: 3px; }   /* มือถือ: Back เล็กลง */
+  .pdp__top { row-gap: 24px; }
+  .pdp__media { grid-column: 2 / -2; aspect-ratio: 1.04; }
+  .pdp__info { grid-column: 2 / -2; }
+  .pdp__title { font-size: 1.5rem !important; }
+
+  .qty { gap: 28px; }
+  .qty span { order: -1; margin-left: 0; margin-right: -12px; }
+  .actions .btn,
+  .actions .btn-outline { font-size: .8rem; padding-block: 8px; }
+
+  .related { margin-top: 70px; row-gap: 32px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { padding: 12px 10px; }
+  .card h3 { font-size: .78rem; }
+  .card .price { font-size: 20px; }
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment | Cozyslice cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,400&family=Parisienne&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/style_payment.css">
+</head>
+<body>
+
+  <header class="nav grid">
+    <a href="../index.html" class="logo nav__logo">Cozyslice</a>
+    <nav id="menu" class="nav__links">
+      <a href="allcake.html" data-text="All cake">All cake</a>
+      <a href="../index.html#visit" data-text="About us">About us</a>
+    </nav>
+    <div class="nav__icons">
+      <button aria-label="บัญชีผู้ใช้">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </button>
+      <button aria-label="ตะกร้า"onclick="location.href='cart.html'"> 
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+      </button>
+      <button id="burger" class="burger" aria-label="เมนู" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <form class="pay grid" action="#">
+
+      <!-- วิธีชำระเงิน + ที่อยู่จัดส่ง -->
+      <div class="pay__main">
+        <h2 class="pay__title">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="17" height="11" rx="2"/><circle cx="10.5" cy="10.5" r="2.5"/><path d="M5 19h17V8"/></svg>
+          Payment Method
+        </h2>
+
+        <div class="box pay-opt">
+          <label class="pay-opt__head"><input type="radio" name="method" value="promptpay"><span>PromptPay QR Code</span></label>
+        </div>
+
+        <div class="box pay-opt">
+          <label class="pay-opt__head"><input type="radio" name="method" value="card" checked><span>Credit / Debit Card</span></label>
+          <div class="form">
+            <label class="field field--full"><span>ชื่อบนบัตร</span><input type="text" name="card-name" autocomplete="cc-name"></label>
+            <label class="field field--full"><span>หมายเลขบัตร</span><input type="text" name="card-number" autocomplete="cc-number" inputmode="numeric"></label>
+            <label class="field"><span>วันหมดอายุบัตร MM/YY</span><input type="text" name="card-exp" autocomplete="cc-exp"></label>
+            <label class="field field--short"><span>CVV / CVC</span><input type="text" name="card-cvc" autocomplete="cc-csc" inputmode="numeric" maxlength="4"></label>
+          </div>
+        </div>
+
+        <section class="box addr" aria-labelledby="addr-title">
+          <h2 class="addr__title" id="addr-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>
+            Delivery Address
+          </h2>
+          <div class="form">
+            <label class="field field--full"><span>ที่อยู่</span><input type="text" name="address" autocomplete="street-address"></label>
+            <label class="field"><span>ตำบล /แขวง</span><input type="text" name="subdistrict" autocomplete="address-level3"></label>
+            <label class="field"><span>อำเภอ /เขต</span><input type="text" name="district" autocomplete="address-level2"></label>
+            <label class="field"><span>เมือง</span><input type="text" name="city" autocomplete="address-level1"></label>
+            <label class="field field--short"><span>รหัสไปรษณีย์</span><input type="text" name="zip" autocomplete="postal-code" inputmode="numeric"></label>
+          </div>
+        </section>
+      </div>
+
+      <!-- สรุปคำสั่งซื้อ -->
+      <aside class="pay__side" aria-labelledby="sum-title">
+        <h2 class="pay__title" id="sum-title">Order summary</h2>
+        <div class="sum">
+          <p class="sum__count">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l18-3-6-9L3 17z"/><path d="M3 17v3h18v-3"/></svg>
+            4 Item
+          </p>
+          <div class="sum__rows">
+            <p class="sum__row"><span>Subtotal</span>1,056 B</p>
+            <p class="sum__row"><span>Discount</span>-70 B</p>
+            <p class="sum__row"><span>Delivery</span>Free</p>
+          </div>
+          <div class="sum__foot">
+            <hr class="sum__hr">
+            <p class="sum__total"><span>Total</span>986 B</p>
+            <button type="submit" class="btn sum__pay"><span class="lbl-lg">PAY NOW</span><span class="lbl-md">Checkout</span><span class="lbl-sm">Pay now</span></button>
+          </div>
+        </div>
+      </aside>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__main grid">
+      <a href="../index.html" class="logo f-logo">Cozyslice</a>
+      <div class="f-explore">
+        <h3>Footer menu</h3>
+        <ul>
+          <li><a href="../index.html#visit">About us</a></li>
+          <li><a href="#">New and Seasonal menu</a></li>
+          <li><a href="#">Search</a></li>
+          <li><a href="#">Terms of service</a></li>
+        </ul>
+      </div>
+      <div class="f-touch">
+        <h3>Get in touch</h3>
+        <ul>
+          <li><a href="tel:+66012345789">+66 12 345 6789</a></li>
+          <li><a href="mailto:hello@cozyslice.cafe">Send us email</a></li>
+        </ul>
+      </div>
+      <div class="f-follow">
+        <h3>Let us be social</h3>
+        <ul class="social">
+          <li><a href="https://instagram.com/cozyslice" aria-label="Instagram"><img src="image/instagram.png" alt=""></a></li>
+          <li><a href="https://Facebook.com/cozyslice" aria-label="Facebook"><img src="image/facebook.png" alt=""></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__bar">© 2026 Cozyslice cafe. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('menu');
+    burger.addEventListener('click', () => {
+      const open = menu.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>
